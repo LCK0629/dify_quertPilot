@@ -1,5 +1,29 @@
 # QueryPilot AI — Pre-Development Decision Closure Execution Board
 
+## Assignment register — 2026-11-30 / 正式任务分配
+
+**GitHub account assignee:** `LCK0629` for Issues **#1–#9 and PR #10**, as Project Owner / coordination only. The repository has no confirmed individual engineer accounts attached to those roles. Professional responsibilities below are **work assignments, not proof that external engineers accepted or completed tasks**.
+
+| GitHub | Accountable role | Supporting independent reviewers | Current required submission |
+|---|---|---|---|
+| [#1 Security Registry](https://github.com/LCK0629/dify_quertPilot/issues/1) | Security Architect | Database Engineer, BA, QA | 16-object final registry review; SR-D03–D05 and T5; not QP-APR-009 yet |
+| [#2 PostgreSQL authorization](https://github.com/LCK0629/dify_quertPilot/issues/2) | Security Architect + DB Engineer | Backend, BA, QA | Exact AUTH-D02–D07 reviews against Document 26, accepted threat/risk boundaries |
+| [#3 Identity/session](https://github.com/LCK0629/dify_quertPilot/issues/3) | Security Architect + Backend Engineer | Solution Architect, DB, QA | ID-D01–D07 / SR-D03–D05 independent review of Document 35 |
+| [#4 PRD v1.1](https://github.com/LCK0629/dify_quertPilot/issues/4) | Senior Technical PM + BA | Security, DB | ALIGN-01–12 traceable PRD v1.1 review contract and owner approval |
+| [#5 DB v1.1](https://github.com/LCK0629/dify_quertPilot/issues/5) | Database Engineer | Security, Backend, BA | 16-object registry + Option A actual physical interface design proposal |
+| [#6 Dify/LLM ADR](https://github.com/LCK0629/dify_quertPilot/issues/6) | Solution Architect + AI Engineer | Security, PM | IntentAdapter, egress/cost/licensing choice, no unrestricted SQL |
+| [#7 Evaluation/T5](https://github.com/LCK0629/dify_quertPilot/issues/7) | QA Engineer + BA | Security, DB, Backend | Independent oracle/test manifest; no false pass claims |
+| [#8 Research evidence](https://github.com/LCK0629/dify_quertPilot/issues/8) | Senior Technical PM + BA | Project Owner | Real interviews/benchmarks or explicitly accepted evidence limitations |
+| [#9 Development Gate](https://github.com/LCK0629/dify_quertPilot/issues/9) | Senior Technical PM | Security, QA, DB, Backend, BA; Owner decision | Evidence-based Full GO/NO-GO; gate still not issued |
+| [PR #10 Safe S1](https://github.com/LCK0629/dify_quertPilot/pull/10) | Backend Engineer | Security Architect + QA | Independent review of fail-closed scaffold; still Draft and unmerged |
+
+**Current phase/gate:** Owner-approved ADR **design direction** and **limited safe S1 foundation start**, with full DB/data-path Development **NO-GO** until evidence-backed approval. Current repo has the S1 stub only in feature branch; SQL/data/model execution remains disabled. No actual independent reviewer signoff or tests for database/identity/AI are implied by assignment. Keep approved M01–M09, OD-01–07, RPM and selected 16-object registry Model A unchanged without change control.
+
+**Priority execution:** #2 and #3 independent design review in parallel → #1/#5 exact registry/physical design closure → #4 PRD and #7 evaluation signoff; #6 and #8 in parallel; PR #10 review in parallel; #9 final written GO/NO-GO last.
+
+---
+
+
 ## Status update — 2026-11-28 (PM verified; no owner decisions inferred)
 
 **Source:** GitHub `main` latest observed commit `878569bd90c8` (2026-11-27 09:32 UTC / 17:32 SGT). All nine Issues #1–#9 remain OPEN, none assigned to a named GitHub user. These are role owners, not proof of actual engineer availability.
