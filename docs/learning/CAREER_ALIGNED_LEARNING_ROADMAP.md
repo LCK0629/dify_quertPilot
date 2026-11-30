@@ -1,6 +1,7 @@
 # QueryPilot AI — Career-Aligned Engineering Learning Roadmap
 # QueryPilot AI — 边开发边学习的求职路线
 
+**Live learning checklist / 可勾选进度表：** [Development × Interview Checklist](DEVELOPMENT_INTERVIEW_CHECKLIST.md) — keep learner evidence, not AI-created code, as the completion standard.  
 **Version / 版本:** v1.0 — 2026-11-30  
 **Purpose / 目的:** Learn transferable, demonstrable skills while building a secure retail analytics portfolio; do not treat AI-written code as evidence of personal mastery. / 通过真实工程任务学习可向招聘方证明的技能；AI 生成代码不自动等于自己掌握。
 **Target roles / 目标岗位:** Junior Data Engineer (primary), Data Analyst / BI Analyst and Analytics Engineer (parallel), Junior AI Application Engineer (stretch).  
