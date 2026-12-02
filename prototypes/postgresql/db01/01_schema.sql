@@ -150,7 +150,7 @@ FROM qp_proto.refunds r
 JOIN qp_proto.refund_lines rl ON rl.refund_id=r.refund_id AND rl.order_id=r.order_id
 JOIN qp_proto.order_lines l ON l.line_id=rl.original_line_id AND l.order_id=rl.order_id
 JOIN qp_proto.orders o ON o.order_id=r.order_id
-WHERE r.status='CONFIRMED'
+WHERE r.status='CONFIRMED' AND o.status='COMPLETED'
 UNION ALL
 SELECT
   'ADJUSTMENTS', o.store_id, o.channel_id, l.category_at_sale_id, a.adjustment_at,
@@ -161,7 +161,7 @@ JOIN qp_proto.refund_lines rl ON rl.refund_line_id=a.refund_line_id
 JOIN qp_proto.refunds r ON r.refund_id=rl.refund_id
 JOIN qp_proto.order_lines l ON l.line_id=rl.original_line_id AND l.order_id=rl.order_id
 JOIN qp_proto.orders o ON o.order_id=r.order_id
-WHERE r.status='CONFIRMED';
+WHERE r.status='CONFIRMED' AND o.status='COMPLETED';
 
 -- Prototype's only guarded month query. It is deliberately SECURITY INVOKER
 -- (no SECURITY DEFINER, no GRANTs). p_store_id is a FILTER, NOT authorization.
