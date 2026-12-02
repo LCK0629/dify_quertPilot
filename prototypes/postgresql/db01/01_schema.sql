@@ -211,6 +211,8 @@ BEGIN
              AND o.coverage_state='FINAL'
              AND o.observed_count=e.expected_count
              AND o.observed_effect=e.expected_effect
+             AND actuals.actual_count=o.observed_count
+             AND actuals.actual_effect=o.observed_effect
          )
   INTO all_cells, good_cells
   FROM generate_series(p_month::timestamp,
@@ -225,6 +227,15 @@ BEGIN
   LEFT JOIN qp_proto.observed_coverage o
     ON o.business_date=e.business_date AND o.store_id=e.store_id
        AND o.channel_id=e.channel_id AND o.feed_type=e.feed_type
+  LEFT JOIN LATERAL (
+    -- Prototype-only source reconciliation; expensive for real scale.
+    SELECT count(*) AS actual_count,
+           coalesce(sum(ev.effect),0) AS actual_effect
+    FROM qp_proto.merchandise_events ev
+    WHERE ev.store_id=s.store_id AND ev.channel_id=ch.channel_id
+      AND ev.feed_type=ft.feed_type
+      AND (ev.event_at AT TIME ZONE 'Asia/Singapore')::date=d.day::date
+  ) actuals ON true
   WHERE p_store_id IS NULL OR s.store_id=p_store_id;
 
   IF all_cells=0 OR all_cells <> good_cells THEN
