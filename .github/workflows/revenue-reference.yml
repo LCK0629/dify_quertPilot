@@ -1,0 +1,25 @@
+name: Revenue decline reference — offline only
+
+on:
+  push:
+    branches:
+      - feat/revenue-decline-reference
+  pull_request:
+    paths:
+      - "prototypes/revenue_reference/**"
+      - ".github/workflows/revenue-reference.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  arithmetic-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Offline standard-library reference tests — no DB or LLM
+        run: python -m unittest discover -s prototypes/revenue_reference/tests -p "test_*.py" -v
