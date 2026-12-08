@@ -3,6 +3,25 @@
 **A Secure, Evidence-Based Retail Analytics Workbench**  
 **安全、可验证、面向零售业务的 AI 数据分析工作平台**
 
+## Current execution strategy — Portfolio-First Lean MVP (2026-12-08)
+
+**Goal:** Build a **working, testable, explainable end-to-end Data / AI Engineering portfolio** with PostgreSQL, Python, FastAPI, a constrained AI adapter and React — rather than implementing an enterprise production system before the first demo.
+
+**Why the approach changed:** The previous 39-table physical design, 16-object security registry and extensive approval/audit architecture remain valuable **future-state reference architecture**, but implementing every enterprise control immediately would over-engineer a solo portfolio and delay observable engineering results. **No prior architecture file or approval was deleted or silently overwritten.**
+
+- [**Decision 40 — Portfolio-First Lean MVP execution, rationale, retained architecture and milestone gates**](docs/phase-1/40_PORTFOLIO_FIRST_LEAN_MVP_EXECUTION_DECISION_2026_12_08.md) — current execution-priority authority.
+- [**Decision 39 — Owner-approved isolated Local PostgreSQL Prototype GO**](docs/phase-1/39_OWNER_LOCAL_POSTGRESQL_PROTOTYPE_GO_2026_12_03.md) — permits only local, fictional schema/SQL/testing.
+- [**Draft DB-01 Pull Request #12**](https://github.com/LCK0629/dify_quertPilot/pull/12) and [**DB-01 execution tracker #13**](https://github.com/LCK0629/dify_quertPilot/issues/13) — prototype source authored; actual local PostgreSQL test results are **not yet verified**.
+- [DB-01 Windows localhost setup and reproducible test commands](https://github.com/LCK0629/dify_quertPilot/blob/feat/db01-local-postgres-prototype/prototypes/postgresql/db01/README.md).
+
+**Immediate next task:** Set up PostgreSQL 17 on a verified localhost-only instance, create only the disposable `qp_local_prototype` database, run `01_schema.sql`, `02_seed_fictional.sql` and `03_assert_local.sql`, then record **actual** PASS/FAIL evidence. Last local Codex report found no server or `psql`; installation was not approved at that time.
+
+**Safety gate:** Full Development GO remains **NO-GO**. The prototype is not authorized for real data, external/public database connections, authenticated FastAPI analytics, Dify/LLM-to-database access or unapproved privilege changes. Existing approved M01–M09, OD-01–07 and Role & Permission Matrix are unchanged.
+
+## Historical planning and architecture log (preserved)
+
+The records below are retained for design provenance. **Earlier "no code" or "NO-GO" statements describe their own historical dates; later scope-limited Owner decisions (Docs 36, 39 and 40) take precedence for permitted local engineering work.** This does not issue a full security or release approval.
+
 > **Status / 状态:** Phase 1 – Pre-Development Planning. MVP, metric, database design and development readiness plan baselines and seven OD policy decisions and role/permission design approved; architecture direction approved with conditions. **Development NO-GO.**
 >
 > MVP、指标、数据库设计及开发准备计划基线已批准，系统架构方向附条件批准；七项 OD 政策及角色权限设计已批准；完整 PRD、安全注册表、数据库授权及开发准入仍待审核。
